@@ -1,0 +1,26 @@
+# local only - not part of the repo
+.claude/
+docs/
+planning/
+tickets/
+drafts/
+
+# brief (not ours to publish)
+Assessment 2 Description*.pdf
+
+# ROS 2 build output
+build/
+install/
+log/
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+.pixi/
+
+# large captures and datasets
+*.bag
+*.db3
+*.mp4
+recordings/
