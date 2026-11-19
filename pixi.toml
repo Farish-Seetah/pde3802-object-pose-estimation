@@ -1,0 +1,51 @@
+# One environment for Windows, Linux PCs and the Raspberry Pi (64-bit).
+# ROS 2 Jazzy comes from RoboStack (robostack.github.io), so no system ROS install is needed.
+#   pixi install      # once: creates .pixi/ in this repo
+#   pixi run build    # colcon build
+#   pixi run launch   # build, then start camera, detectors and RViz
+
+[workspace]
+name = "pde3802"
+channels = ["https://prefix.dev/conda-forge", "https://prefix.dev/robostack-jazzy"]
+platforms = ["win-64", "linux-64", "linux-aarch64"]
+
+[dependencies]
+# Newest RoboStack Jazzy builds use Python 3.14; older pins mix old and new builds.
+python = "3.14.*"
+ros-jazzy-ros-base = "*"
+ros-jazzy-rviz2 = "*"
+ros-jazzy-cv-bridge = "*"
+ros-jazzy-tf2-ros = "*"
+ros-jazzy-tf2-tools = "*"
+ros-jazzy-image-publisher = "*"
+ros-jazzy-camera-calibration = "*"
+ros-jazzy-rqt-image-view = "*"
+py-opencv = "*"
+numpy = "*"
+pyyaml = "*"
+colcon-common-extensions = "*"
+# setuptools 80+ breaks 'colcon build --symlink-install' (--editable error).
+setuptools = "<80"
+
+# Show Python node logs straight away under 'ros2 launch' (Windows buffers them otherwise).
+[activation.env]
+PYTHONUNBUFFERED = "1"
+RCUTILS_LOGGING_BUFFERED_STREAM = "0"
+
+# v4l2_camera is Linux only; Windows uses image_publisher (see the launch file).
+[target.linux.dependencies]
+ros-jazzy-v4l2-camera = "*"
+
+# RViz cannot draw on Wayland (WSLg, Raspberry Pi OS), so make Qt use X11.
+[target.linux.activation.env]
+QT_QPA_PLATFORM = "xcb"
+
+[tasks]
+build = "colcon build --symlink-install"
+
+# Each OS sources the built workspace with its own shell before launching.
+[target.win-64.tasks]
+launch = { cmd = "cmd /c \"call install\\setup.bat && ros2 launch pose_estimation pose_estimation.launch.py\"", depends-on = ["build"] }
+
+[target.linux.tasks]
+launch = { cmd = "bash -c 'source install/setup.bash && ros2 launch pose_estimation pose_estimation.launch.py'", depends-on = ["build"] }
