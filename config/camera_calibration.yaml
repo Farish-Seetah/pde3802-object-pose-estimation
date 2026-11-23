@@ -1,0 +1,23 @@
+# APPROXIMATE calibration for the Rapoo C270L at 640x480, from its 105 deg (diagonal) datasheet FOV.
+# fx = fy = (diag_px / 2) / tan(105 / 2) at 1920x1080, scaled by 640 / 1440 (centre 4:3 crop) = 375.6 px.
+# No lens distortion is modelled. Replace with a checkerboard calibration (cameracalibrator) before the demo.
+image_width: 640
+image_height: 480
+camera_name: camera
+camera_matrix:
+  rows: 3
+  cols: 3
+  data: [375.6, 0.0, 319.5, 0.0, 375.6, 239.5, 0.0, 0.0, 1.0]
+distortion_model: plumb_bob
+distortion_coefficients:
+  rows: 1
+  cols: 5
+  data: [0.0, 0.0, 0.0, 0.0, 0.0]
+rectification_matrix:
+  rows: 3
+  cols: 3
+  data: [1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0]
+projection_matrix:
+  rows: 3
+  cols: 4
+  data: [375.6, 0.0, 319.5, 0.0, 0.0, 375.6, 239.5, 0.0, 0.0, 0.0, 1.0, 0.0]

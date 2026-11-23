@@ -1,0 +1,26 @@
+# Untagged objects. size/width/height in METRES.
+# hsv ranges: OpenCV H 0-179, S/V 0-255. Tune with:
+#   ros2 run rqt_image_view rqt_image_view  (view /object_detection_node/debug_image)
+# 'hsv_lower2'/'hsv_upper2' optional for hue wrap-around (e.g. red).
+# 'reference_image' for texture objects: photo of the flat object, taken straight-on.
+objects:
+  - name: red_box
+    type: color            # HSV colour + known size (fronto-parallel approx)
+    hsv_lower: [0, 120, 70]
+    hsv_upper: [10, 255, 255]
+    hsv_lower2: [170, 120, 70]     # red wraps around H=0/179
+    hsv_upper2: [179, 255, 255]
+    size: 0.06                   # metres
+
+  - name: tennis_ball
+    type: ball             # HoughCircles on HSV mask + known diameter
+    hsv_lower: [25, 80, 80]
+    hsv_upper: [45, 255, 255]
+    size: 0.067                # diameter in metres
+
+  - name: textured_card
+    type: texture          # ORB match + homography + solvePnP
+    reference_image: textured_card.jpg   # put the photo in config/ (relative to this file)
+    width: 0.15
+    height: 0.10
+    min_matches: 12
