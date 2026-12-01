@@ -1,0 +1,67 @@
+Panels:
+  - Class: rviz_common/Displays
+Visualization Manager:
+  Class: ""
+  Displays:
+    # 10 cm grid in front of the camera, so distances can be read by eye.
+    - Class: rviz_default_plugins/Grid
+      Name: Grid
+      Enabled: true
+      Reference Frame: camera_link
+      Cell Size: 0.1
+      Plane Cell Count: 20
+      Plane: XY
+      Offset:
+        X: 1
+        Y: 0
+        Z: 0
+      Color: 160; 160; 164
+      Alpha: 0.5
+    - Class: rviz_default_plugins/TF
+      Name: TF
+      Enabled: true
+      Show Names: true
+      Show Axes: true
+      Show Arrows: false
+      Marker Scale: 0.3
+      # Lost objects disappear after 1 s instead of hanging around.
+      Frame Timeout: 1
+    - Class: rviz_default_plugins/Image
+      Name: ArUco Debug
+      Enabled: true
+      Topic:
+        Value: /aruco_node/debug_image
+        Reliability Policy: Best Effort
+        Durability Policy: Volatile
+    - Class: rviz_default_plugins/Image
+      Name: Object Debug
+      Enabled: true
+      Topic:
+        Value: /object_detection_node/debug_image
+        Reliability Policy: Best Effort
+        Durability Policy: Volatile
+  Global Options:
+    Fixed Frame: camera_link
+    Background Color: 48; 48; 48
+  Tools:
+    - Class: rviz_default_plugins/MoveCamera
+  # Start behind and above the camera, looking at the space in front of it.
+  Views:
+    Current:
+      Class: rviz_default_plugins/Orbit
+      Distance: 1.8
+      Focal Point:
+        X: 0.6
+        Y: 0
+        Z: 0
+      Name: Current View
+      Near Clip Distance: 0.01
+      Pitch: 0.5
+      Target Frame: <Fixed Frame>
+      Value: Orbit (rviz)
+      Yaw: 3.4
+    Saved: ~
+  Value: true
+Window Geometry:
+  Height: 900
+  Width: 1400
